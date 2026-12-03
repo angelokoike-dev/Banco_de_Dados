@@ -28,6 +28,8 @@ UPDATE pedido
 
 -- TESTES DE EXCLUSÃO
 -- DELETE ...
+DELETE FROM local
+WHERE id_local = 3;
 
 -- TESTES DE CONSULTAS
 -- SELECT ...
