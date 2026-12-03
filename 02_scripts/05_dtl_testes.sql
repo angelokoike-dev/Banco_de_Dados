@@ -43,6 +43,9 @@ WHERE e.id_evento IS NULL;
 
 -- TESTES DE PROCEDURES
 -- CALL ...
+CALL sp_registrar_item_pedido_v2(2, 2, 1);
+
+CALL sp_registrar_item_pedido_v2(2, 2, 999)
 
 -- TESTES DE TRIGGERS
 -- Verificar funcionamento ...
