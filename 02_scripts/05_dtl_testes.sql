@@ -49,3 +49,10 @@ CALL sp_registrar_item_pedido_v2(2, 2, 999)
 
 -- TESTES DE TRIGGERS
 -- Verificar funcionamento ...
+SELECT id_lote, nome_lote, preco_unitario
+FROM lote_ingresso
+WHERE id_lote = 1;
+
+UPDATE lote_ingresso
+SET preco_unitario = 75.00
+WHERE id_lote = 1;
