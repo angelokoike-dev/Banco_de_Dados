@@ -168,6 +168,58 @@ INSERT INTO item_pedido
 VALUES
 (1, 2, 5, 80.00, 400.00);
 
+ VIEWS
+-- Criar functions neste arquivo
+CREATE VIEW vw_relatorio_eventos AS
+SELECT
+    e.id_evento,
+    e.titulo AS evento,
+    o.nome_razao_social AS organizador,
+    COALESCE(SUM(ip.quantidade), 0) AS total_ingressos_vendidos,
+    COALESCE(SUM(ip.subtotal), 0) AS receita_bruta,
+    COALESCE(SUM(ip.subtotal), 0) - COALESCE(SUM(p.taxa_servico), 0) AS receita_liquida
+FROM evento e
+INNER JOIN organizador o
+    ON e.id_organizador = o.id_organizador
+LEFT JOIN lote_ingresso li
+    ON e.id_evento = li.id_evento
+LEFT JOIN item_pedido ip
+    ON li.id_lote = ip.id_lote
+LEFT JOIN pedido p
+    ON ip.id_pedido = p.id_pedido
+GROUP BY
+    e.id_evento,
+    e.titulo,
+    o.nome_razao_social;
+    
+    SELECT * FROM vw_relatorio_eventos
+ORDER BY receita_bruta DESC;
+
+CREATE OR REPLACE VIEW vw_participantes_eventos AS
+SELECT
+    pa.id_participante,
+    pa.nome_completo,
+    pa.cpf,
+    pa.email,
+    e.id_evento,
+    e.titulo AS evento,
+    li.nome_lote AS lote_adquirido,
+    p.id_pedido,
+    p.status AS status_pedido,
+    ip.quantidade,
+    ip.subtotal
+FROM participante pa
+INNER JOIN pedido p
+    ON pa.id_participante = p.id_participante
+INNER JOIN item_pedido ip
+    ON p.id_pedido = ip.id_pedido
+INNER JOIN lote_ingresso li
+    ON ip.id_lote = li.id_lote
+INNER JOIN evento e
+    ON li.id_evento = e.id_evento;
+    
+    SELECT * FROM vw_participantes_eventos;
+
 
 
 
