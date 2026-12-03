@@ -8,8 +8,11 @@ USE projeto_db_eventos;
 -- CONSULTAS SIMPLES
 -- SELECT ...
 
+SELECT * FROM log_alteracao_preco;
+
 -- CONSULTAS COM JOIN
 -- SELECT ...
+
 
 -- CONSULTAS COM AGRUPAMENTO
 -- SELECT ... GROUP BY ...
