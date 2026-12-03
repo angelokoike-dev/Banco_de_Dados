@@ -33,6 +33,13 @@ WHERE id_local = 3;
 
 -- TESTES DE CONSULTAS
 -- SELECT ...
+  USE Gestao_Eventos;
+   
+   SELECT  o.id_organizador, o.nome_razao_social
+            FROM organizador o
+LEFT JOIN evento e
+    ON o.id_organizador = e.id_organizador
+WHERE e.id_evento IS NULL; 
 
 -- TESTES DE PROCEDURES
 -- CALL ...
