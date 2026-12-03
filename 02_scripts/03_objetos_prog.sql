@@ -124,3 +124,50 @@ BEGIN
 
     RETURN ROUND(percentual, 2);
 END$$
+
+--- TRIGGER 
+-- Criar functions neste arquivo
+DELIMITER ;
+
+SELECT id_evento, id_evento,fn_percentual_ocupacao(id_evento) AS percentual_ocupacao
+FROM evento;
+SELECT fn_percentual_ocupacao(4) AS percentual_ocupacao;
+
+DELIMITER $$
+
+DROP TRIGGER IF EXISTS trg_baixar_ingressos_lote;
+
+DELIMITER $$
+
+CREATE TRIGGER trg_baixar_ingressos_lote
+AFTER INSERT ON item_pedido
+FOR EACH ROW
+BEGIN
+    UPDATE lote_ingresso
+    SET qtd_disponivel = GREATEST(0, qtd_disponivel - NEW.quantidade)
+    WHERE id_lote = NEW.id_lote;
+END$$
+
+DELIMITER ;
+
+SELECT id_lote, nome_lote, qtd_disponivel
+FROM lote_ingresso
+WHERE id_lote = 1;
+
+INSERT INTO item_pedido
+(id_pedido, id_lote, quantidade, preco_unitario_pago, subtotal)
+VALUES
+(1, 1, 2, 35.00, 100.00);
+
+SELECT id_lote, nome_lote, qtd_disponivel
+FROM lote_ingresso
+WHERE id_lote = 2;
+   
+INSERT INTO item_pedido
+(id_pedido, id_lote, quantidade, preco_unitario_pago, subtotal)
+VALUES
+(1, 2, 5, 80.00, 400.00);
+
+
+
+
