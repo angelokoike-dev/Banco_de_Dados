@@ -18,8 +18,13 @@ VALUES
 
 ('PJ', 'Eventos Brasil SA', '98.765.432/0001-10', 'atendimento@eventosbrasil.com.br', '(11) 3666-4444');
 
+
 -- TESTES DE ATUALIZAÇÃO
 -- UPDATE ...
+UPDATE pedido
+    SET valor_total =
+        valor_total + (p_quantidade * v_preco)
+    WHERE id_pedido = p_id_pedido;
 
 -- TESTES DE EXCLUSÃO
 -- DELETE ...
