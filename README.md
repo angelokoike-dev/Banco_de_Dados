@@ -33,10 +33,8 @@ Evidências do desenvolvimento, testes e demonstração do projeto.
 
 ## Integrantes do Grupo
 
-- Inserir nome do integrante 1
-- Inserir nome do integrante 2
-- Inserir nome do integrante 3
-
+- Angelo Akio Koike
+- 
 ## Professor
 
 Inserir nome do professor.
