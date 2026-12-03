@@ -70,6 +70,57 @@ DELIMITER ;
 CALL sp_registrar_item_pedido_v2(2, 2, 1);
 
 CALL sp_registrar_item_pedido_v2(2, 2, 999);
+
 -- FUNCTIONS
 -- Criar functions neste arquivo
+DELIMITER $$
 
+CREATE FUNCTION fn_calcular_taxa_servico(valor_base DECIMAL(10,2))
+RETURNS DECIMAL(10,2)
+DETERMINISTIC
+BEGIN
+    DECLARE taxa DECIMAL(10,2);
+
+    IF valor_base <= 200.00 THEN
+        SET taxa = valor_base * 0.10;
+    ELSE
+        SET taxa = valor_base * 0.08;
+    END IF;
+
+    RETURN taxa;
+END$$
+
+DELIMITER ;
+
+SELECT fn_calcular_taxa_servico(500.00);
+SELECT fn_calcular_taxa_servico(160.00);
+SELECT valor_total, fn_calcular_taxa_servico(valor_total) AS taxa_calculada
+FROM pedido;
+
+DELIMITER $$
+
+CREATE FUNCTION fn_percentual_ocupacao(idEvento INT)
+RETURNS DECIMAL(5,2)
+DETERMINISTIC
+BEGIN
+    DECLARE capacidade INT;
+    DECLARE vendidos INT;
+    DECLARE percentual DECIMAL(5,2);
+
+    SELECT l.capacidade_maxima
+    INTO capacidade
+    FROM evento e
+    INNER JOIN local l ON e.id_local = l.id_local
+    WHERE e.id_evento = idEvento;
+
+    SELECT COALESCE(SUM(ip.quantidade), 0)
+    INTO vendidos
+    FROM lote_ingresso li
+    INNER JOIN item_pedido ip
+        ON li.id_lote = ip.id_lote
+    WHERE li.id_evento = idEvento;
+
+    SET percentual = (vendidos / capacidade) * 100;
+
+    RETURN ROUND(percentual, 2);
+END$$
